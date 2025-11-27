@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# Allow webhook direct access
+RewriteCond %{REQUEST_URI} !^/public/webhook_fonnte\.php$
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?url=$1 [L,QSA]
+
+

@@ -1,0 +1,10 @@
+# Aktifkan URL rewrite
+RewriteEngine On
+
+# Sesuaikan base dengan folder kamu
+RewriteBase /dashboardrsamanado/
+
+# Jika file atau folder tidak ada, teruskan ke index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?url=$1 [L,QSA]
